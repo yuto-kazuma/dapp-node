@@ -53,10 +53,8 @@ jobs:
             [[ $WIFI_VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] && [[ $WIREGUARD_VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] && [[ $HTTPS_VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] && \
             [[ $VPN_VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] && [[ $CORE_VERSION =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "versions introduced in wrong format"; exit 1; }
 
-      - name: Check out installer
-        uses: actions/checkout@master
-        with:
-          repository: dappnode/DAppNode_Installer
+      - name: Checkout
+        uses: actions/checkout@v2.3.1
 
       # Edit the profile with the new versions introduced
       - name: Set new versions
